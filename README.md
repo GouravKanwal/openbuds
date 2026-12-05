@@ -56,7 +56,8 @@ the device actually reported.
 
 ### macOS (Apple Silicon, macOS 13+)
 
-Download the `.dmg` from [Releases](../../releases) and drag to Applications, or build it:
+Build it (no prebuilt download: a packaged app would embed realme's icon, which this
+repo deliberately does not redistribute):
 
 ```bash
 ./build.sh && open build/RealmeBuds.app
@@ -72,8 +73,8 @@ block the first launch — right-click the app and choose **Open**, or run
 
 ### Windows 10 (1809+) and Windows 11
 
-Download `OpenBuds.exe` from [Releases](../../releases) — it is self-contained and needs
-no .NET install. Or build it:
+Download `OpenBuds.exe` from [Releases](../../releases) — self-contained, no .NET
+install needed (which is why it's large, ~154 MB). Or build it:
 
 ```powershell
 dotnet publish windows/OpenBuds/OpenBuds.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
