@@ -1,0 +1,44 @@
+name: Windows build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+# The macOS app is deliberately not built here: it uses the Liquid Glass APIs from
+# the macOS 26 SDK, which GitHub's macOS runners do not yet ship.
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore windows/OpenBuds/OpenBuds.csproj
+
+      - name: Build
+        run: dotnet build windows/OpenBuds/OpenBuds.csproj -c Release --no-restore
+
+      - name: Publish self-contained exe
+        run: >
+          dotnet publish windows/OpenBuds/OpenBuds.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenBuds-win-x64
+          path: publish/OpenBuds.exe
+          if-no-files-found: error

@@ -1,0 +1,21 @@
+# Build output
+build/
+dist/
+bin/
+obj/
+*.app/
+*.dmg
+
+# Decompiled realme Link — copyrighted third-party code, and large.
+# Recover it yourself from your own copy of the APK if you need it; see PROTOCOL.md.
+apk/
+out/
+
+# Extracted realme artwork is realme's, not ours. Regenerate locally with
+# tools/mkicon.swift from your own APK copy if you want the branded icon.
+assets/*.png
+assets/*.icns
+
+# Scratch
+*-result.txt
+.DS_Store
