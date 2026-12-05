@@ -10,8 +10,9 @@
     <AssemblyName>OpenBuds</AssemblyName>
     <RootNamespace>OpenBuds</RootNamespace>
     <Version>1.0.0</Version>
-    <!-- Windows 10 1809 is the floor for net8.0-windows. -->
-    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <!-- Windows 10/11 compatibility is declared in app.manifest. Setting
+         SupportedOSPlatformVersion here conflicts with the implicit
+         TargetPlatformVersion of plain net8.0-windows (NETSDK1135). -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
